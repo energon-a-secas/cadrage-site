@@ -29,6 +29,7 @@ export const state = {
   },
   progress: {},        // lessonId -> true
   rulesEnabled: {},    // ruleId -> boolean, overriding basis defaults
+  isExample: false,    // the seeded presets, until the visitor changes something
   compareId: null,     // second config for the diff view
   route: { section: 'review', param: null, query: {} },
 };
@@ -68,6 +69,7 @@ export function load() {
 
   // First visit: seed the presets so there is something to look at.
   if (!state.configs.length) {
+    state.isExample = true;
     state.configs = [loadPreset('turntable-55'), loadPreset('handson-15')].filter(Boolean);
   }
 
@@ -81,7 +83,7 @@ export function load() {
   state.rulesEnabled = read(KEYS.rules, {}) || {};
 }
 
-export function saveConfigs() { write(KEYS.configs, state.configs); }
+export function saveConfigs() { state.isExample = false; write(KEYS.configs, state.configs); }
 export function saveActive() { write(KEYS.active, state.activeId); }
 export function savePrefs() { write(KEYS.prefs, state.prefs); }
 export function saveProgress() { write(KEYS.progress, state.progress); }

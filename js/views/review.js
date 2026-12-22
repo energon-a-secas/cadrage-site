@@ -26,6 +26,11 @@ export function renderReview() {
   const config = activeConfig();
   return `
     <div class="view view--review">
+      ${state.isExample ? `
+      <div class="neo-sample">
+        <span class="neo-sample__text">This is an example setup. Change any field to check your own.</span>
+        <a class="neo-sample__go" href="#/learn">New to cameras? Start with the lessons</a>
+      </div>` : ''}
       ${configBar(config)}
       ${quickEditPanel(config)}
       <div id="reviewResults">${reviewResults()}</div>
